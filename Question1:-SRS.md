@@ -64,8 +64,18 @@ A more effective banking system may be achieved by keeping the following compone
 * Reliability 
 # Software Modeling
 ## Use Case & Sequential Model
-## Class model
-## Database Modeling
+| Use Case Name | Register User|
+| --- | --- |
+| Summary | Bank API that allows users to add a bank account with their name, currency, and country as well as delete one. |
+| Basic Flow |1. The user accesses the home page first. 2. After clicking the Accounts button, the user is sent to the Accounts page. 3. The user can select "add account." 4. The user is prompted for their name, nationality, and currency. 5. The database is successfully updated and the account is established. 6. To delete an account, simply click the "delete account" option. 7. The user can return to the home page by clicking the 'home' button.|
+| Alternative Flows |2. The user can click the Skull button to be sent to the Accounts page even if they don't go there. 3. The user may view the skull page and examine the database's information. 7. By selecting the 'home' button, the user can return to the homepage.|
+| Preconditions | Be part of our banking system (have access)|
+| Postconditions | The user can now navigate through the home page and create and delete accounts. |
 
 # SQA Requirements
 ## Test Plan
+ Description: While developing the BE, a number of tests will be run to ensure that the web application is functioning properly. Functional and unit tests will be used to guarantee quality. While unit tests are carried out on a particular web application component to ensure it is operating as intended, functional tests are carried out to check overall functioning across business requirements.
+
+Testing Approach: The app will go through 5 functional tests (`test_get_accounts`, `test_dummy_wrong_path`, `test_create_account`, `test_update_account`, and `test_delete_account`) and through 5 unit tests (`test_create_account`, `test_account_initial_balance`, and `test_account_update_balance`,`test_update_account_balance`,`test_update_account_status`)
+
+Testing Tasks to be performed:The newly added tests to the functional tests ensure that updating and removing accounts perform correctly. An account id is given to update, a response is created (either by adding new information or by removing it), and an assertion is made to determine if the test was successful or not. The additional tests that have been added to the unit tests include those that test the initial balance (done by creating a dummy account and giving it a 0.0 balance) and test updating the balance (done by creating a dummy account and giving it a number for the balance, adding onto it, asserting it works, subtracting from it, and asserting that it works).
